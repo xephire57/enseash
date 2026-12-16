@@ -70,8 +70,8 @@ void command(){
 	struct timespec start;
 
 	while(1){
-		clock_gettime(CLOCK_REALTIME, &start);
 		read_command_line(buff_command);
+		clock_gettime(CLOCK_REALTIME, &start);
 		execute_command_line(buff_command, &wait_status, start);
 	}
 }
