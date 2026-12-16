@@ -24,6 +24,7 @@ void read_command_line(char* buff_command){
 		exit(EXIT_SUCCESS);
 	}
 
+	// On retire le dernier caractère de la chaîne de caractère de la commande : le \n apparau lorsque l'on presse entrée
 	buff_command[total_read_byte-1]=0;
 }
 
@@ -35,8 +36,8 @@ void execute_command_line(char* buff_command, int* wait_status, struct timespec 
 	}
 
 	if (strcmp(buff_command, "") == 0){
-		//display_first_prompt();
-		//display_second_prompt(*wait_status);
+		/*display_first_prompt();
+		display_second_prompt(*wait_status);*/
 		display_third_prompt(*wait_status, start);
 		return;
 	}
@@ -45,12 +46,13 @@ void execute_command_line(char* buff_command, int* wait_status, struct timespec 
 
 	if (pid == -1) {
 		perror("fork");
-		//display_first_prompt();
-		//display_second_prompt(*wait_status);
+		/*display_first_prompt();
+		display_second_prompt(*wait_status);*/
 		display_third_prompt(*wait_status, start);
 		return;
 	}
 
+	// On exécute seulement la commande dans le fils
 	if (pid==0){
 		execlp(buff_command, buff_command, NULL);
 		display(COMMAND_NOT_FOUND);
@@ -58,8 +60,8 @@ void execute_command_line(char* buff_command, int* wait_status, struct timespec 
 	}
 
 	wait(wait_status);
-	//display_first_prompt();
-	//display_second_prompt(*wait_status);
+	/*display_first_prompt();
+	display_second_prompt(*wait_status);*/
 	display_third_prompt(*wait_status, start);
 }
 
@@ -83,9 +85,11 @@ void execute_command_line_with_arg (char* argv[MAX_ARG_NB], int* wait_status, st
 		return;
 	}
 
+	// on exécute seulement la commande dans le fils
 	if (pid==0){
 		redirection(argv);
 
+		// On vérifie que la commande ne soit pas vide après avoir utilisé et donc retiré les éléments nécessaire à la redirection
 		if (argv[0] == NULL) {
 			exit(EXIT_SUCCESS);
 		}
@@ -109,7 +113,7 @@ void command(){
 	while(1){
 		read_command_line(buff_command);
 		clock_gettime(CLOCK_REALTIME, &start);
-		//execute_command_line(buff_command, &wait_status, start);
+		/*execute_command_line(buff_command, &wait_status, start);*/
 		char* token = strtok(buff_command, " ");
 
 		while (token != NULL){

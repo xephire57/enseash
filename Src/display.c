@@ -17,6 +17,7 @@ void display_first_prompt(){
 void display_second_prompt(int wait_status){
 	char prompt[MAX_PROMPT_SIZE] = FIRST_PROMPT;
 
+	//On vérifie le code de fin d'éxécution du fils pour vérifier s'il s'est terminé ou s'il a été interrompu
 	if (WIFEXITED(wait_status)){
 		snprintf(prompt, sizeof(prompt), EXIT_PROMPT_FORMAT, WEXITSTATUS(wait_status));
 	}
@@ -34,7 +35,8 @@ void display_third_prompt(int wait_status, struct timespec start){
 
 	char prompt[MAX_PROMPT_SIZE2] = FIRST_PROMPT;
 
-        if (WIFEXITED(wait_status)){
+	//On vérifie le code de fin d'éxécution du fils pour vérifier s'il s'est terminé ou s'il a été interrompu
+	if (WIFEXITED(wait_status)){
                 snprintf(prompt, sizeof(prompt), EXIT_PROMPT_FORMAT2, WEXITSTATUS(wait_status), time);
         }
         else if (WIFSIGNALED(wait_status)){

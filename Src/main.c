@@ -7,7 +7,6 @@
 int main(){
 	display_welcome_prompt();
 	command();
-	//faudra utiliser strtok pour commande complexe
 
 	return EXIT_SUCCESS;
 }

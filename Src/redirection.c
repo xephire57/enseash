@@ -23,6 +23,7 @@ void redirection(char* argv[]) {
 			dup2(fd, STDIN_FILENO);
 			close(fd);
 
+			// On fait une boucle while pour retirer les éléments de redirection et garder uniquement la commande
 			int j = i;
 			while (argv[j + 2] != NULL) {
 				argv[j] = argv[j + 2];
