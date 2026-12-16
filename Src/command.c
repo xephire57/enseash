@@ -3,6 +3,7 @@
 #include <sys/wait.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "../Inc/display.h"
 #include "../Inc/command.h"
 
@@ -27,7 +28,7 @@ void read_command_line(char* buff_command){
 }
 
 
-void execute_command_line(char* buff_command, int* wait_status){
+void execute_command_line(char* buff_command, int* wait_status, struct timespec start){
 	if (strcmp(buff_command, "exit") == 0) {
 		display(END_PROMPT);
 		exit(EXIT_SUCCESS);
@@ -35,7 +36,8 @@ void execute_command_line(char* buff_command, int* wait_status){
 
 	if (strcmp(buff_command, "") == 0){
 		//display_first_prompt();
-		display_second_prompt(*wait_status);
+		//display_second_prompt(*wait_status);
+		display_third_prompt(*wait_status, start);
 		return;
 	}
 
@@ -44,7 +46,8 @@ void execute_command_line(char* buff_command, int* wait_status){
 	if (pid == -1) {
 		perror("fork");
 		//display_first_prompt();
-		display_second_prompt(*wait_status);
+		//display_second_prompt(*wait_status);
+		display_third_prompt(*wait_status, start);
 		return;
 	}
 
@@ -56,16 +59,19 @@ void execute_command_line(char* buff_command, int* wait_status){
 
 	wait(wait_status);
 	//display_first_prompt();
-	display_second_prompt(*wait_status);
+	//display_second_prompt(*wait_status);
+	display_third_prompt(*wait_status, start);
 }
 
 
 void command(){
 	char buff_command[MAX_COMMAND_SIZE];
 	int wait_status;
+	struct timespec start;
 
 	while(1){
+		clock_gettime(CLOCK_REALTIME, &start);
 		read_command_line(buff_command);
-		execute_command_line(buff_command, &wait_status);
+		execute_command_line(buff_command, &wait_status, start);
 	}
 }
