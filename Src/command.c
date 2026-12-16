@@ -6,7 +6,7 @@
 #include <time.h>
 #include "../Inc/display.h"
 #include "../Inc/command.h"
-
+#include "../Inc/redirection.h"
 
 
 void read_command_line(char* buff_command){
@@ -84,6 +84,12 @@ void execute_command_line_with_arg (char* argv[MAX_ARG_NB], int* wait_status, st
 	}
 
 	if (pid==0){
+		redirection(argv);
+
+		if (argv[0] == NULL) {
+			exit(EXIT_SUCCESS);
+		}
+
 		execvp(argv[0], argv);
 		display(COMMAND_NOT_FOUND);
 		exit(EXIT_FAILURE);

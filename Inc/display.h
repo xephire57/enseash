@@ -12,6 +12,8 @@
 #define EXIT_PROMPT_FORMAT2 "enseash [exit:%d | %.2lfms] %% "
 #define SIGNAL_PROMPT_FORMAT2 "enseash [sign:%d | %.2lfms] %% "
 #define MAX_PROMPT_SIZE2 64
+#define ERROR_REDIRECTION1 "Syntax error: expected file after <\n"
+#define ERROR_REDIRECTION2 "Syntax error: expected file after >\n"
 
 void display_welcome_prompt(void);
 void display_first_prompt(void);
