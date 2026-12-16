@@ -63,15 +63,57 @@ void execute_command_line(char* buff_command, int* wait_status, struct timespec 
 	display_third_prompt(*wait_status, start);
 }
 
+void execute_command_line_with_arg (char* argv[MAX_ARG_NB], int* wait_status, struct timespec start){
+        if (argv[0] == NULL){
+                display_third_prompt(*wait_status, start);
+                return;
+        }
+
+
+	if (strcmp(argv[0], "exit") == 0) {
+		display(END_PROMPT);
+		exit(EXIT_SUCCESS);
+	}
+
+	pid_t pid = fork();
+
+	if (pid == -1) {
+		perror("fork");
+		display_third_prompt(*wait_status, start);
+		return;
+	}
+
+	if (pid==0){
+		execvp(argv[0], argv);
+		display(COMMAND_NOT_FOUND);
+		exit(EXIT_FAILURE);
+	}
+
+	wait(wait_status);
+	display_third_prompt(*wait_status, start);
+}
 
 void command(){
 	char buff_command[MAX_COMMAND_SIZE];
 	int wait_status;
 	struct timespec start;
+	char*  argv[MAX_ARG_NB];
+	int i =0;
 
 	while(1){
 		read_command_line(buff_command);
 		clock_gettime(CLOCK_REALTIME, &start);
-		execute_command_line(buff_command, &wait_status, start);
+		//execute_command_line(buff_command, &wait_status, start);
+		char* token = strtok(buff_command, " ");
+
+		while (token != NULL){
+			argv[i] = token;
+			i++;
+			token = strtok(NULL, " ");
+		}
+
+		argv[i] = NULL;
+		i = 0;
+		execute_command_line_with_arg(argv, &wait_status, start);
 	}
 }
