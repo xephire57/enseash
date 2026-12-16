@@ -41,6 +41,8 @@
 *.su
 *.idb
 *.pdb
+*.swp
+*.txt
 
 # Kernel Module Compile Results
 *.mod*
