@@ -9,8 +9,8 @@
 #define EXIT_PROMPT_FORMAT "enseash [exit:%d] %% "
 #define SIGNAL_PROMPT_FORMAT "enseash [sign:%d] %% "
 #define MAX_PROMPT_SIZE 32
-#define EXIT_PROMPT_FORMAT2 "enseash [exit:%d | %lfms] %% "
-#define SIGNAL_PROMPT_FORMAT2 "enseash [sign:%d | %lfms] %% "
+#define EXIT_PROMPT_FORMAT2 "enseash [exit:%d | %.2lfms] %% "
+#define SIGNAL_PROMPT_FORMAT2 "enseash [sign:%d | %.2lfms] %% "
 #define MAX_PROMPT_SIZE2 64
 
 void display_welcome_prompt(void);
